@@ -1,0 +1,27 @@
+Node.js
+
+node_modules/
+npm-debug.log
+yarn-error.log
+
+Python / Machine Learning
+
+pycache/
+*.pyc
+*.pyo
+venv/
+env/
+
+React Build Output
+
+dist/
+build/
+
+Environment Variables (Security)
+
+.env
+
+OS Generated Files
+
+.DS_Store
+Thumbs.db
