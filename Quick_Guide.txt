@@ -1,0 +1,61 @@
+🚀 Logistics OS - Quick Start Guide
+
+This guide provides step-by-step instructions on how to spin up the entire 6-container microservices architecture on your local machine using Docker.
+
+📋 Prerequisites
+
+Before you begin, ensure you have the following installed on your machine:
+
+Docker Desktop (Running)
+
+Git
+
+🛠️ Step 1: Clone the Repository
+
+Open your terminal and clone the repository to your local machine:
+
+git clone https://github.com/YOUR_USERNAME/Logistics-OS-Microservices.git
+cd Logistics-OS-Microservices
+
+
+🏗️ Step 2: Boot the Microservices
+
+The entire architecture (Database, Message Broker, API Gateway, ML Engine, Simulation Engine, and Frontend) is orchestrated via Docker Compose.
+
+To build and start all containers in detached mode, run:
+
+docker-compose up -d --build
+
+
+Note: The first build may take a few minutes as it downloads the base images and compiles the Python/Node.js dependencies.
+
+🌐 Step 3: Access the Platform
+
+Once the terminal confirms all containers are Started, you can access the different parts of the system via your web browser:
+
+React Command Center (Frontend): http://localhost:5173
+
+Wait about 15-30 seconds after booting for the first batch of AI forecasts to populate the dashboard.
+
+Enterprise Database GUI (pgAdmin): http://localhost:8080
+
+Email: admin@projectos.com
+
+Password: Raja@333
+
+Node.js API Gateway (Backend API): http://localhost:4000
+
+🧠 Step 4: Verify the Machine Learning Engine
+
+To see the AI actively training its Linear Regression model and pushing predictions to the database, you can view the live Docker logs for the ML container:
+
+docker logs -f fleet_tracker-ml-engine-1
+
+
+(Press Ctrl + C to exit the logs).
+
+🛑 Step 5: Shutting Down
+
+To stop the simulation and gracefully shut down all containers without losing your database volumes, run:
+
+docker-compose down
